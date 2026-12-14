@@ -3,7 +3,7 @@ LINKER_HEADERS=$(addprefix src/linker/, buffer.h format.h image.h location.h mod
 LINKER_CXXFILES=$(LINKER_HEADERS:.h=.cc)
 LINKER_OFILES=$(LINKER_CXXFILES:.cc=.o)
 
-FORMAT_HEADERS=$(addprefix src/format/, 8bitexe.h aif.h aout.h apple.h arch.h as86obj.h binary.h bflt.h bwexp.h coff.h cpm68k.h cpm86.h cpm8k.h cwexe.h dosexe.h elf.h emxaout.h epoc.h geos.h gsos.h huexe.h hunk.h java.h leexe.h macho.h macos.h minix.h mpwobj.h mzexe.h neexe.h o65.h omf.h pcos.h peexe.h pefexe.h pharlap.h pmode.h wasm.h w3w4.h xenix.h xpexp.h)
+FORMAT_HEADERS=$(addprefix src/format/, 8bitexe.h aif.h aout.h apple.h arch.h as86obj.h binary.h bflt.h bwexp.h coff.h cpm68k.h cpm86.h cpm8k.h cwexe.h dosexe.h elf.h emxaout.h epoc.h geos.h gsos.h huexe.h hunk.h java.h leexe.h lisaos.h macho.h macos.h minix.h mpwobj.h mzexe.h neexe.h o65.h omf.h pcos.h peexe.h pefexe.h pharlap.h pmode.h wasm.h w3w4.h xenix.h xpexp.h)
 FORMAT_CXXFILES=$(FORMAT_HEADERS:.h=.cc)
 FORMAT_OFILES=$(FORMAT_CXXFILES:.cc=.o)
 
@@ -119,6 +119,10 @@ src/script/parse.tab.hh: src/script/parse.tab.cc
 
 src/script/parse.tab.cc: src/script/parse.yy
 	bison -d -o $@ $<
+
+# formats.cc depends on the current layout of the format files, so we need a special rule for it to be up to date
+src/formats.o: src/formats.cc $(FORMAT_HEADERS)
+	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
 tests/nomacfarload.o: tests/nomacfarload.s
 	m68k-elf-as --register-prefix-optional -m68000 $< -o $@

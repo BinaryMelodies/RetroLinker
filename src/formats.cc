@@ -23,6 +23,7 @@
 #include "format/hunk.h" /* AmigaOS */
 #include "format/java.h" /* Java class file */
 #include "format/leexe.h" /* .exe (OS/2 "LE" and "LX") */
+#include "format/lisaos.h" /* Lisa OS */
 #include "format/macho.h" /* TODO: not implemented */
 #include "format/macos.h" /* Mac OS Classic for 68000 */
 #include "format/minix.h"
@@ -628,6 +629,9 @@ format_specification formats[] =
 	/* BFLT */
 	{ "bflt", []() -> std::shared_ptr<Format> { return std::make_shared<BFLT::BFLTFormat>(); },
 		"BFLT Binary Flat Format for uCLinux" },
+	/* Lisa OS */
+	{ "lisa", []() -> std::shared_ptr<Format> { return std::make_shared<Apple::LisaFormat>(); },
+		"Apple Lisa OS object format" },
 	/* assorted */
 	{ "mpwobj", []() -> std::shared_ptr<Format> { return std::make_shared<MPW::ObjectFormat>(); },
 		"Apple MPW Object Format" },
